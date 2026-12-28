@@ -1,88 +1,78 @@
 <template>
   <div class="page">
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <div class="topbar">
-      <text class="top-btn" onclick="goHome">⌂</text>
-      <text class="top-title">POCKET AI</text>
-      <text class="top-btn" onclick="openSheets">☰</text>
+      <text class="nav-btn" onclick="goHome">HOME</text>
+      <text class="nav-btn" onclick="openSheets">LIST</text>
     </div>
 
     <!-- ГЛАВНЫЙ ЭКРАН -->
-    <div class="content" if="{{view === 'home'}}">
-      <div class="hero">
-        <text class="brand">POCKET</text>
-        <text class="brand-cyan">AI</text>
-        <text class="tagline">Offline helper</text>
+    <div class="box" if="{{view === 'home'}}">
+      <text class="title">POCKET AI</text>
+      <text class="sub">Mi Band Helper</text>
+
+      <div class="btn green" onclick="openSheets">
+        <text class="btn-txt">FORMULAS</text>
       </div>
 
-      <div class="big-btn green-btn" onclick="openSheets">
-        <text class="btn-text">CHEAT SHEETS</text>
+      <div class="btn orange" onclick="openAi">
+        <text class="btn-txt">QUICK AI</text>
       </div>
-
-      <div class="big-btn orange-btn" onclick="openAi">
-        <text class="btn-text">QUICK AI</text>
-      </div>
-
-      <text class="footnote">READY • MI BAND</text>
     </div>
 
-    <!-- ВЫБОР КАТЕГОРИИ ШПАРГАЛОК -->
-    <div class="content" if="{{view === 'sheets'}}">
-      <text class="heading">CHEAT SHEETS</text>
+    <!-- КАТЕГОРИИ -->
+    <div class="box" if="{{view === 'sheets'}}">
+      <text class="title">CATEGORY</text>
 
-      <div class="cat-btn math-bg" onclick="selectCat('math')">
-        <text class="cat-text">MATH FORMULAS</text>
+      <div class="btn blue" onclick="selectCat('math')">
+        <text class="btn-txt">MATH</text>
       </div>
 
-      <div class="cat-btn phys-bg" onclick="selectCat('physics')">
-        <text class="cat-text">PHYSICS</text>
+      <div class="btn purple" onclick="selectCat('physics')">
+        <text class="btn-txt">PHYSICS</text>
       </div>
 
-      <div class="cat-btn conv-bg" onclick="selectCat('convert')">
-        <text class="cat-text">CONVERTER</text>
+      <div class="btn green" onclick="selectCat('convert')">
+        <text class="btn-txt">CONVERT</text>
       </div>
 
-      <div class="back-btn" onclick="goHome">
-        <text class="back-text">← BACK</text>
+      <div class="btn gray" onclick="goHome">
+        <text class="btn-txt">BACK</text>
       </div>
     </div>
 
     <!-- СПИСОК ФОРМУЛ -->
-    <div class="content" if="{{view === 'list'}}">
-      <text class="heading">{{catTitle}}</text>
+    <div class="box" if="{{view === 'list'}}">
+      <text class="title">{{catTitle}}</text>
 
       <div class="card" for="{{items}}">
-        <text class="card-title">{{$item.title}}</text>
-        <text class="card-formula">{{$item.formula}}</text>
+        <text class="c-name">{{$item.title}}</text>
+        <text class="c-val">{{$item.formula}}</text>
       </div>
 
-      <div class="back-btn" onclick="openSheets">
-        <text class="back-text">← BACK</text>
+      <div class="btn gray" onclick="openSheets">
+        <text class="btn-txt">BACK</text>
       </div>
     </div>
 
-    <!-- ЭКРАН AI / БЫСТРЫХ ПОДСКАЗОК -->
-    <div class="content" if="{{view === 'ai'}}">
-      <text class="heading">QUICK AI</text>
+    <!-- ЭКРАН QUICK AI -->
+    <div class="box" if="{{view === 'ai'}}">
+      <text class="title">QUICK AI</text>
 
       <div class="card">
-        <text class="card-title">Status</text>
-        <text class="card-formula">{{aiReply}}</text>
+        <text class="c-val">{{aiReply}}</text>
       </div>
 
-      <div class="cat-btn math-bg" onclick="askPreset('pythagoras')">
-        <text class="cat-text">Pythagoras</text>
+      <div class="btn blue" onclick="askPreset('pythagoras')">
+        <text class="btn-txt">Pythagoras</text>
       </div>
 
-      <div class="cat-btn phys-bg" onclick="askPreset('ohm')">
-        <text class="cat-text">Ohm's Law</text>
+      <div class="btn purple" onclick="askPreset('ohm')">
+        <text class="btn-txt">Ohm Law</text>
       </div>
 
-      <div class="cat-btn conv-bg" onclick="askPreset('percent')">
-        <text class="cat-text">15% Tip Calc</text>
-      </div>
-
-      <div class="back-btn" onclick="goHome">
-        <text class="back-text">← BACK</text>
+      <div class="btn gray" onclick="goHome">
+        <text class="btn-txt">BACK</text>
       </div>
     </div>
   </div>
@@ -92,9 +82,9 @@
 import formulas from '../../common/formulas.js'
 
 const CONVERTERS = [
-  { title: 'Length', formula: '1 in = 2.54 cm\n1 mi = 1.609 km' },
-  { title: 'Weight', formula: '1 lb = 0.453 kg\n1 oz = 28.35 g' },
-  { title: 'Temp', formula: '°F = °C × 1.8 + 32\nK = °C + 273.15' },
+  { title: 'Length', formula: '1 in = 2.54 cm' },
+  { title: 'Weight', formula: '1 lb = 0.45 kg' },
+  { title: 'Temp', formula: 'F = C*1.8 + 32' },
   { title: 'Speed', formula: '1 m/s = 3.6 km/h' }
 ]
 
@@ -103,7 +93,7 @@ export default {
     view: 'home',
     catTitle: 'MATH',
     items: [],
-    aiReply: 'Tap a topic below for instant summary.'
+    aiReply: 'Tap topic below:'
   },
   goHome() {
     this.view = 'home'
@@ -122,18 +112,16 @@ export default {
       this.catTitle = 'PHYSICS'
       this.items = formulas.physics || []
     } else {
-      this.catTitle = 'CONVERTER'
+      this.catTitle = 'CONVERT'
       this.items = CONVERTERS
     }
     this.view = 'list'
   },
   askPreset(topic) {
     if (topic === 'pythagoras') {
-      this.aiReply = 'a² + b² = c²\nHypotenuse c = √(a² + b²)'
-    } else if (topic === 'ohm') {
-      this.aiReply = 'I = U / R\nVoltage U = I × R'
+      this.aiReply = 'a^2 + b^2 = c^2'
     } else {
-      this.aiReply = '100 → 115\n250 → 287.5\n500 → 575'
+      this.aiReply = 'I = U / R'
     }
   }
 }
@@ -142,151 +130,96 @@ export default {
 <style>
 .page {
   flex-direction: column;
-  width: 100%;
-  height: 100%;
+  align-items: center;
+  width: 212px;
   background-color: #000000;
-  padding: 16px;
+  padding-top: 24px;
+  padding-bottom: 40px;
 }
 .topbar {
   flex-direction: row;
   justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  height: 64px;
-  border-bottom-width: 2px;
-  border-bottom-color: #222222;
-  margin-bottom: 16px;
+  width: 192px;
+  height: 36px;
+  margin-bottom: 12px;
 }
-.top-btn {
-  width: 64px;
-  height: 56px;
-  font-size: 32px;
+.nav-btn {
+  width: 90px;
+  height: 34px;
+  background-color: #1f2937;
   color: #38bdf8;
+  font-size: 16px;
+  font-weight: bold;
   text-align: center;
-  background-color: #161b22;
+  border-radius: 10px;
+}
+.box {
+  flex-direction: column;
+  align-items: center;
+  width: 196px;
+}
+.title {
+  width: 192px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #00e5ff;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.sub {
+  width: 192px;
+  font-size: 16px;
+  color: #9ca3af;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.btn {
+  width: 192px;
+  height: 52px;
   border-radius: 14px;
-}
-.top-title {
-  font-size: 24px;
-  font-weight: bold;
-  color: #8b949e;
-}
-.content {
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-.hero {
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding-top: 12px;
-  padding-bottom: 24px;
-}
-.brand {
-  font-size: 46px;
-  font-weight: bold;
-  color: #ffffff;
-}
-.brand-cyan {
-  font-size: 46px;
-  font-weight: bold;
-  color: #00e5ff;
-  margin-top: -6px;
-}
-.tagline {
-  font-size: 24px;
-  color: #8b949e;
-  margin-top: 6px;
-}
-.big-btn {
-  width: 100%;
-  height: 88px;
-  border-radius: 22px;
   justify-content: center;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
-.green-btn {
-  background-color: #10b981;
-}
-.orange-btn {
-  background-color: #f97316;
-}
-.btn-text {
-  font-size: 28px;
-  font-weight: bold;
-  color: #ffffff;
-  text-align: center;
-}
-.footnote {
-  font-size: 20px;
-  color: #6e7681;
-  margin-top: 10px;
-}
-.heading {
-  font-size: 30px;
-  font-weight: bold;
-  color: #00e5ff;
-  margin-bottom: 16px;
-  text-align: center;
-}
-.cat-btn {
-  width: 100%;
-  height: 78px;
-  border-radius: 18px;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 14px;
-}
-.math-bg {
-  background-color: #2563eb;
-}
-.phys-bg {
-  background-color: #7c3aed;
-}
-.conv-bg {
+.green {
   background-color: #059669;
 }
-.cat-text {
-  font-size: 26px;
+.orange {
+  background-color: #ea580c;
+}
+.blue {
+  background-color: #2563eb;
+}
+.purple {
+  background-color: #7c3aed;
+}
+.gray {
+  background-color: #374151;
+}
+.btn-txt {
+  width: 184px;
+  font-size: 18px;
   font-weight: bold;
   color: #ffffff;
+  text-align: center;
 }
 .card {
   flex-direction: column;
-  width: 100%;
-  background-color: #161b22;
-  border-radius: 16px;
-  padding: 14px;
-  margin-bottom: 12px;
-  border-width: 2px;
-  border-color: #30363d;
+  width: 192px;
+  background-color: #111827;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
 }
-.card-title {
-  font-size: 24px;
+.c-name {
+  width: 172px;
+  font-size: 15px;
   color: #38bdf8;
-  font-weight: bold;
   margin-bottom: 4px;
 }
-.card-formula {
-  font-size: 28px;
+.c-val {
+  width: 172px;
+  font-size: 17px;
   color: #ffffff;
-}
-.back-btn {
-  width: 100%;
-  height: 72px;
-  border-radius: 18px;
-  background-color: #21262d;
-  justify-content: center;
-  align-items: center;
-  margin-top: 8px;
-  margin-bottom: 24px;
-}
-.back-text {
-  font-size: 26px;
-  font-weight: bold;
-  color: #e6edf3;
 }
 </style>
