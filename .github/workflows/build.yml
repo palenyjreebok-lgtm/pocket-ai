@@ -15,15 +15,15 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '16'
 
-      - name: Install dependencies and build RPK
+      - name: Install Xiaomi AIoT CLI and Build RPK
         run: |
-          npm install
-          npm run build
+          npm install -g @aiot-toolkit/cli
+          aiot-build
 
       - name: Upload RPK artifact
         uses: actions/upload-artifact@v4
         with:
           name: pocket-ai-rpk
-          path: dist/*.rpk
+          path: "**/*.rpk"
