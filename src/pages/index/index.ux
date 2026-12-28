@@ -1,288 +1,292 @@
 <template>
   <div class="page">
     <div class="topbar">
-      <text class="top-icon" onclick="openSettings">⚙</text>
-      <text class="top-label">POCKET AI</text>
-      <text class="top-icon" onclick="openHistory">◷</text>
+      <text class="top-btn" onclick="goHome">⌂</text>
+      <text class="top-title">POCKET AI</text>
+      <text class="top-btn" onclick="openSheets">☰</text>
     </div>
 
-    <div class="home" if="{{view === 'home'}}">
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <div class="content" if="{{view === 'home'}}">
       <div class="hero">
         <text class="brand">POCKET</text>
-        <text class="brand cyan">AI</text>
-        <text class="tagline">Knowledge on your wrist</text>
+        <text class="brand-cyan">AI</text>
+        <text class="tagline">Offline helper</text>
       </div>
-      <text class="big-btn green-btn" onclick="openChat">✦  AI CHAT</text>
-      <text class="big-btn orange-btn" onclick="openCheat">▤  CHEAT SHEET</text>
-      <text class="footnote">OFFLINE NOTES • ONLINE AI</text>
-    </div>
 
-    <div class="screen" if="{{view === 'categories'}}">
-      <text class="heading">CHEAT SHEET</text>
-      <text class="subheading">Works offline</text>
-      <text class="category math-cat" onclick="openCategory('math')">Math Formulas  ›</text>
-      <text class="category physics-cat" onclick="openCategory('physics')">Physics  ›</text>
-      <text class="category convert-cat" onclick="openCategory('convert')">Unit Converter  ›</text>
-      <text class="back" onclick="goHome">‹ HOME</text>
-    </div>
-
-    <div class="screen" if="{{view === 'cards'}}">
-      <text class="heading">{{categoryTitle}}</text>
-      <div class="scroll-area">
-        <div class="formula-card" for="{{item in cards}}" tid="formula-{{item.title}}">
-          <text class="card-title">{{item.title}}</text>
-          <text class="formula">{{item.formula}}</text>
-          <text class="note">{{item.note}}</text>
-        </div>
+      <div class="big-btn green-btn" onclick="openSheets">
+        <text class="btn-text">CHEAT SHEETS</text>
       </div>
-      <text class="back" onclick="openCheat">‹ CATEGORIES</text>
-    </div>
 
-    <div class="screen" if="{{view === 'convert'}}">
-      <text class="heading">CONVERTER</text>
-      <text class="subheading">KM/H → M/S</text>
-      <input class="number-input" type="number" placeholder="Enter km/h" value="{{speedInput}}" onchange="updateSpeed" />
-      <text class="result">{{speedResult}} m/s</text>
-      <div class="thin-line"></div>
-      <text class="subheading">CELSIUS → FAHRENHEIT</text>
-      <input class="number-input" type="number" placeholder="Enter °C" value="{{tempInput}}" onchange="updateTemp" />
-      <text class="result">{{tempResult}} °F</text>
-      <text class="back" onclick="openCheat">‹ CATEGORIES</text>
-    </div>
-
-    <div class="screen" if="{{view === 'chat'}}">
-      <text class="heading">AI CHAT</text>
-      <text class="status">{{chatStatus}}</text>
-      <div class="quick-row">
-        <text class="quick" onclick="promptExplain">Explain simply</text>
-        <text class="quick" onclick="promptMath">Solve math</text>
-        <text class="quick" onclick="promptTranslate">Translate</text>
+      <div class="big-btn orange-btn" onclick="openAi">
+        <text class="btn-text">QUICK AI</text>
       </div>
-      <text class="subheading">REPLY</text>
-      <div class="reply-box">
-        <text class="reply">{{chatReply}}</text>
-      </div>
-      <text class="back" onclick="goHome">‹ HOME</text>
+
+      <text class="footnote">READY • MI BAND</text>
     </div>
 
-    <div class="screen" if="{{view === 'settings'}}">
-      <text class="heading">SETTINGS</text>
-      <text class="setting-row">Display: AMOLED black</text>
-      <text class="setting-row">AI model: Gemini 2.5 Flash</text>
-      <text class="setting-row">Connection: Phone bridge</text>
-      <text class="setting-note">AI Chat needs a paired phone and a configured companion service. Cheat Sheet is always local.</text>
-      <text class="back" onclick="goHome">‹ HOME</text>
+    <!-- ВЫБОР КАТЕГОРИИ ШПАРГАЛОК -->
+    <div class="content" if="{{view === 'sheets'}}">
+      <text class="heading">CHEAT SHEETS</text>
+
+      <div class="cat-btn math-bg" onclick="selectCat('math')">
+        <text class="cat-text">MATH FORMULAS</text>
+      </div>
+
+      <div class="cat-btn phys-bg" onclick="selectCat('physics')">
+        <text class="cat-text">PHYSICS</text>
+      </div>
+
+      <div class="cat-btn conv-bg" onclick="selectCat('convert')">
+        <text class="cat-text">CONVERTER</text>
+      </div>
+
+      <div class="back-btn" onclick="goHome">
+        <text class="back-text">← BACK</text>
+      </div>
     </div>
 
-    <div class="screen" if="{{view === 'history'}}">
-      <text class="heading">HISTORY</text>
-      <text class="setting-note">Recent prompts are shown here for this app session.</text>
-      <div class="scroll-area">
-        <text class="history-item" for="{{entry in history}}" tid="history-{{entry}}">{{entry}}</text>
+    <!-- СПИСОК ФОРМУЛ -->
+    <div class="content" if="{{view === 'list'}}">
+      <text class="heading">{{catTitle}}</text>
+
+      <div class="card" for="{{items}}">
+        <text class="card-title">{{$item.title}}</text>
+        <text class="card-formula">{{$item.formula}}</text>
       </div>
-      <text class="back" onclick="goHome">‹ HOME</text>
+
+      <div class="back-btn" onclick="openSheets">
+        <text class="back-text">← BACK</text>
+      </div>
+    </div>
+
+    <!-- ЭКРАН AI / БЫСТРЫХ ПОДСКАЗОК -->
+    <div class="content" if="{{view === 'ai'}}">
+      <text class="heading">QUICK AI</text>
+
+      <div class="card">
+        <text class="card-title">Status</text>
+        <text class="card-formula">{{aiReply}}</text>
+      </div>
+
+      <div class="cat-btn math-bg" onclick="askPreset('pythagoras')">
+        <text class="cat-text">Pythagoras</text>
+      </div>
+
+      <div class="cat-btn phys-bg" onclick="askPreset('ohm')">
+        <text class="cat-text">Ohm's Law</text>
+      </div>
+
+      <div class="cat-btn conv-bg" onclick="askPreset('percent')">
+        <text class="cat-text">15% Tip Calc</text>
+      </div>
+
+      <div class="back-btn" onclick="goHome">
+        <text class="back-text">← BACK</text>
+      </div>
     </div>
   </div>
 </template>
 
-<style>
-.page { width: 212px; height: 520px; background-color: #000000; flex-direction: column; padding: 8px 10px 10px 10px; }
-.topbar { height: 34px; width: 192px; flex-direction: row; align-items: center; justify-content: space-between; }
-.top-icon { color: #66eaff; font-size: 22px; width: 28px; text-align: center; }
-.top-label { color: #ffffff; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
-.home { flex: 1; flex-direction: column; align-items: center; justify-content: center; }
-.hero { height: 150px; align-items: center; justify-content: center; }
-.brand { color: #ffffff; font-size: 31px; font-weight: bold; letter-spacing: 2px; }
-.cyan { color: #55eaff; }
-.tagline { color: #8b9ba3; font-size: 10px; margin-top: 8px; }
-.big-btn { width: 184px; height: 62px; border-radius: 32px; color: #ffffff; font-size: 16px; font-weight: bold; text-align: center; padding-top: 21px; margin-top: 13px; }
-.green-btn { background-color: #0b9b58; }
-.orange-btn { background-color: #d94d2b; }
-.footnote { color: #63727a; font-size: 9px; margin-top: 28px; letter-spacing: 1px; }
-.screen { flex: 1; flex-direction: column; padding-top: 12px; }
-.heading { color: #ffffff; font-size: 20px; font-weight: bold; margin-bottom: 4px; }
-.subheading { color: #59eaff; font-size: 10px; margin-top: 9px; margin-bottom: 7px; }
-.category { width: 188px; height: 62px; border-radius: 15px; margin-top: 13px; padding: 21px 12px 0 12px; color: #ffffff; font-size: 14px; font-weight: bold; }
-.math-cat { background-color: #125c8a; }
-.physics-cat { background-color: #176b51; }
-.convert-cat { background-color: #7a4920; }
-.back { color: #5deaff; font-size: 12px; margin-top: 14px; padding: 8px 0; }
-.scroll-area { flex: 1; width: 190px; }
-.formula-card { width: 184px; padding: 9px; margin-top: 8px; border-radius: 11px; background-color: #10191e; flex-direction: column; }
-.card-title { color: #61eaff; font-size: 11px; font-weight: bold; }
-.formula { color: #ffffff; font-size: 17px; margin-top: 5px; }
-.note { color: #a7b5bb; font-size: 10px; margin-top: 4px; }
-.number-input { width: 185px; height: 42px; border-radius: 10px; background-color: #151d21; color: #ffffff; font-size: 15px; padding-left: 10px; }
-.result { color: #63efaa; font-size: 20px; margin-top: 7px; }
-.thin-line { height: 1px; width: 180px; background-color: #26343a; margin-top: 15px; }
-.status { color: #63efaa; font-size: 10px; margin-top: 4px; }
-.quick-row { flex-direction: column; margin-top: 7px; }
-.quick { color: #ffffff; background-color: #123d49; border-radius: 9px; font-size: 12px; padding: 8px; margin-top: 5px; width: 176px; }
-.reply-box { width: 186px; height: 205px; background-color: #10191e; border-radius: 12px; padding: 9px; }
-.reply { color: #ffffff; font-size: 12px; line-height: 17px; }
-.setting-row { color: #ffffff; font-size: 12px; padding: 12px 8px; margin-top: 8px; background-color: #10191e; border-radius: 9px; }
-.setting-note { color: #9eacb2; font-size: 11px; margin-top: 12px; line-height: 16px; }
-.history-item { color: #ffffff; font-size: 11px; padding: 9px; margin-top: 6px; background-color: #10191e; border-radius: 8px; }
-</style>
-
 <script>
-import interconnect from '@system.interconnect'
-import formulas from '../../common/formulas'
+import formulas from '../../common/formulas.js'
 
-const REQUEST_TIMEOUT_MS = 25000
+const CONVERTERS = [
+  { title: 'Length', formula: '1 in = 2.54 cm\n1 mi = 1.609 km' },
+  { title: 'Weight', formula: '1 lb = 0.453 kg\n1 oz = 28.35 g' },
+  { title: 'Temp', formula: '°F = °C × 1.8 + 32\nK = °C + 273.15' },
+  { title: 'Speed', formula: '1 m/s = 3.6 km/h' }
+]
 
 export default {
-  data: {
+  private: {
     view: 'home',
-    categoryTitle: '',
-    cards: [],
-    speedInput: '36',
-    speedResult: '10.00',
-    tempInput: '20',
-    tempResult: '68.0',
-    chatStatus: 'Ready • phone bridge required',
-    chatReply: 'Choose a prompt to send a request to Gemini.',
-    history: [],
-    conn: null,
-    pendingResolve: null,
-    pendingTimer: null
+    catTitle: 'MATH',
+    items: [],
+    aiReply: 'Tap a topic below for instant summary.'
   },
-
-  onInit () {
-    this.conn = interconnect.instance()
-    this.conn.onmessage = (event) => {
-      this.handlePhoneMessage(event && event.data)
-    }
-    this.conn.onopen = () => {
-      this.chatStatus = 'Phone connected'
-    }
-    this.conn.onclose = () => {
-      this.chatStatus = 'Phone disconnected'
-    }
-    this.conn.onerror = () => {
-      this.chatStatus = 'Phone bridge error'
-    }
-    this.calculateSpeed()
-    this.calculateTemp()
+  goHome() {
+    this.view = 'home'
   },
-
-  goHome () { this.view = 'home' },
-  openCheat () { this.view = 'categories' },
-  openChat () { this.view = 'chat' },
-  openSettings () { this.view = 'settings' },
-  openHistory () { this.view = 'history' },
-
-  openCategory (name) {
-    if (name === 'math') {
-      this.categoryTitle = 'MATH FORMULAS'
-      this.cards = formulas.math
-      this.view = 'cards'
-    } else if (name === 'physics') {
-      this.categoryTitle = 'PHYSICS'
-      this.cards = formulas.physics
-      this.view = 'cards'
+  openSheets() {
+    this.view = 'sheets'
+  },
+  openAi() {
+    this.view = 'ai'
+  },
+  selectCat(cat) {
+    if (cat === 'math') {
+      this.catTitle = 'MATH'
+      this.items = formulas.math || []
+    } else if (cat === 'physics') {
+      this.catTitle = 'PHYSICS'
+      this.items = formulas.physics || []
     } else {
-      this.view = 'convert'
+      this.catTitle = 'CONVERTER'
+      this.items = CONVERTERS
     }
+    this.view = 'list'
   },
-
-  updateSpeed (event) {
-    this.speedInput = String(event.value || '0')
-    this.calculateSpeed()
-  },
-  calculateSpeed () {
-    const n = Number(this.speedInput)
-    this.speedResult = isFinite(n) ? (n / 3.6).toFixed(2) : '—'
-  },
-  updateTemp (event) {
-    this.tempInput = String(event.value || '0')
-    this.calculateTemp()
-  },
-  calculateTemp () {
-    const n = Number(this.tempInput)
-    this.tempResult = isFinite(n) ? (n * 9 / 5 + 32).toFixed(1) : '—'
-  },
-
-  promptExplain () { this.sendToGemini('Explain a school topic simply in 3 short bullet points. Ask me for the topic if missing.') },
-  promptMath () { this.sendToGemini('Help me solve a math problem step by step in 3 short bullet points. Ask me for the problem if missing.') },
-  promptTranslate () { this.sendToGemini('Translate the text I provide and show only the translation plus one short note if needed. Ask me for the text and target language if missing.') },
-
-  /**
-   * Watch-side bridge placeholder.
-   * Band 10's documented system.fetch support is absent, so the watch sends
-   * the prompt to the paired phone. The companion handles the HTTPS request.
-   */
-  sendToGemini (prompt) {
-    if (!this.conn) {
-      this.chatStatus = 'Phone bridge unavailable'
-      return
+  askPreset(topic) {
+    if (topic === 'pythagoras') {
+      this.aiReply = 'a² + b² = c²\nHypotenuse c = √(a² + b²)'
+    } else if (topic === 'ohm') {
+      this.aiReply = 'I = U / R\nVoltage U = I × R'
+    } else {
+      this.aiReply = '100 → 115\n250 → 287.5\n500 → 575'
     }
-    this.chatStatus = 'Sending to phone…'
-    this.chatReply = 'Waiting for Gemini…'
-    if (this.pendingTimer) clearTimeout(this.pendingTimer)
-
-    this.pendingResolve = (answer) => {
-      this.chatReply = this.toShortBullets(answer)
-      this.chatStatus = 'Answer received'
-      this.history.unshift(prompt)
-      if (this.history.length > 8) this.history.pop()
-    }
-    this.pendingTimer = setTimeout(() => {
-      this.chatStatus = 'No reply • check phone app'
-      this.chatReply = 'The phone did not return a response. Check pairing and the companion service.'
-      this.pendingResolve = null
-    }, REQUEST_TIMEOUT_MS)
-
-    this.conn.send({
-      data: { type: 'POCKET_AI_GEMINI_REQUEST', prompt: prompt, model: 'gemini-2.5-flash' },
-      success: () => { this.chatStatus = 'Request sent • waiting…' },
-      fail: () => {
-        this.chatStatus = 'Could not reach phone'
-        this.chatReply = 'Reconnect the paired phone and try again.'
-        this.pendingResolve = null
-        if (this.pendingTimer) clearTimeout(this.pendingTimer)
-      }
-    })
-  },
-
-  handlePhoneMessage (raw) {
-    let message = raw
-    try {
-      if (typeof raw === 'string') message = JSON.parse(raw)
-    } catch (e) {
-      this.chatStatus = 'Invalid phone response'
-      return
-    }
-    if (!message || message.type !== 'POCKET_AI_GEMINI_RESPONSE') return
-    if (this.pendingTimer) clearTimeout(this.pendingTimer)
-    if (message.error) {
-      this.chatStatus = 'Gemini request failed'
-      this.chatReply = String(message.error).slice(0, 260)
-      this.pendingResolve = null
-      return
-    }
-    if (this.pendingResolve) this.pendingResolve(String(message.text || 'No text returned.'))
-    this.pendingResolve = null
-  },
-
-  toShortBullets (text) {
-    const clean = String(text).replace(/\*\*/g, '').replace(/\*/g, '').trim()
-    const sentences = clean.split(/(?<=[.!?])\s+/)
-    const result = []
-    let line = ''
-    for (let i = 0; i < sentences.length; i++) {
-      const part = sentences[i].trim()
-      if (!part) continue
-      if ((line + ' ' + part).trim().length > 78 && line) {
-        result.push('• ' + line)
-        line = part
-      } else {
-        line = (line + ' ' + part).trim()
-      }
-      if (result.length >= 3) break
-    }
-    if (line && result.length < 3) result.push('• ' + line)
-    return result.join('\n') || 'No readable answer.'
   }
 }
 </script>
+
+<style>
+.page {
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  padding: 16px;
+}
+.topbar {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 64px;
+  border-bottom-width: 2px;
+  border-bottom-color: #222222;
+  margin-bottom: 16px;
+}
+.top-btn {
+  width: 64px;
+  height: 56px;
+  font-size: 32px;
+  color: #38bdf8;
+  text-align: center;
+  background-color: #161b22;
+  border-radius: 14px;
+}
+.top-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #8b949e;
+}
+.content {
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.hero {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-top: 12px;
+  padding-bottom: 24px;
+}
+.brand {
+  font-size: 46px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.brand-cyan {
+  font-size: 46px;
+  font-weight: bold;
+  color: #00e5ff;
+  margin-top: -6px;
+}
+.tagline {
+  font-size: 24px;
+  color: #8b949e;
+  margin-top: 6px;
+}
+.big-btn {
+  width: 100%;
+  height: 88px;
+  border-radius: 22px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.green-btn {
+  background-color: #10b981;
+}
+.orange-btn {
+  background-color: #f97316;
+}
+.btn-text {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+}
+.footnote {
+  font-size: 20px;
+  color: #6e7681;
+  margin-top: 10px;
+}
+.heading {
+  font-size: 30px;
+  font-weight: bold;
+  color: #00e5ff;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.cat-btn {
+  width: 100%;
+  height: 78px;
+  border-radius: 18px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.math-bg {
+  background-color: #2563eb;
+}
+.phys-bg {
+  background-color: #7c3aed;
+}
+.conv-bg {
+  background-color: #059669;
+}
+.cat-text {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.card {
+  flex-direction: column;
+  width: 100%;
+  background-color: #161b22;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-width: 2px;
+  border-color: #30363d;
+}
+.card-title {
+  font-size: 24px;
+  color: #38bdf8;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+.card-formula {
+  font-size: 28px;
+  color: #ffffff;
+}
+.back-btn {
+  width: 100%;
+  height: 72px;
+  border-radius: 18px;
+  background-color: #21262d;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+.back-text {
+  font-size: 26px;
+  font-weight: bold;
+  color: #e6edf3;
+}
+</style>
