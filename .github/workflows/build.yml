@@ -17,10 +17,10 @@ jobs:
         with:
           node-version: '16'
 
-      - name: Install Xiaomi AIoT CLI and Build RPK
+      - name: Install QuickApp Toolkit and Build RPK
         run: |
-          npm install -g @aiot-toolkit/cli
-          aiot-build
+          npm install -g hap-toolkit
+          hap build
 
       - name: Upload RPK artifact
         uses: actions/upload-artifact@v4
