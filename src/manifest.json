@@ -18,9 +18,9 @@
     "watch"
   ],
   "router": {
-    "entry": "index",
+    "entry": "pages/index",
     "pages": {
-      "index": {
+      "pages/index": {
         "component": "index",
         "path": "/"
       }
