@@ -1,0 +1,11 @@
+<script>
+/**
+ * Pocket AI application root.
+ * Page-level code owns the watch/phone interconnect session.
+ */
+export default {
+  onCreate () {
+    console.info('[Pocket AI] app created')
+  }
+}
+</script>
