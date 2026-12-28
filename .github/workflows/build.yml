@@ -15,12 +15,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '16'
+          node-version: '18'
 
-      - name: Install QuickApp Toolkit and Build RPK
+      - name: Build Vela RPK
         run: |
-          npm install -g hap-toolkit
-          hap build
+          npm install -g @xiaomi-vela/cli || npm install -g vela-cli
+          npx vela-build || vela build
 
       - name: Upload RPK artifact
         uses: actions/upload-artifact@v4
